@@ -18,4 +18,5 @@ public sealed class AppServices
     public required MediaInboxService MediaInbox { get; init; }
     public required MediaDownloadService MediaDownloads { get; init; }
     public required DialogService Dialogs { get; init; }
+    public required UpdateService Updates { get; init; }
 }

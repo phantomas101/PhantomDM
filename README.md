@@ -5,12 +5,18 @@ An original, professional download manager for Windows, built with C# and
 pause/resume that survives restarts, a download queue, categories, a speed
 limiter, scheduling, and browser integration — with an Arabic/English UI.
 
-**Current status: Phase 1 (foundation + download engine) is implemented and
-tested. The WPF user interface is Phase 2 and does not exist yet.** See
-[PROJECT_STATUS.md](PROJECT_STATUS.md) for exactly what is done, what is
-tested, and what remains.
+**Current status: Phases 1-6 are implemented** — engine, WPF UI
+(Arabic/English RTL, light/dark), queue, speed limiter, scheduler, tray,
+settings, search, import/export, hash verification, Chrome/Edge/Firefox
+extensions with in-page video detection, Native Messaging host, HLS/DASH
+media engine (unprotected streams only), Inno Setup installer script, and a
+self-contained Windows publish. Build + 70 automated tests pass on Linux and
+in GitHub Actions on windows-latest; visual/tray/extension behavior still
+needs a real Windows trial. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for
+exactly what is verified where, [USER_GUIDE.md](USER_GUIDE.md) to use it, and
+[docs/MEDIA_DETECTION.md](docs/MEDIA_DETECTION.md) for media detection limits.
 
-## What works today (Phase 1)
+## Engine highlights (Phase 1)
 
 - URL probing: file size, Range support, ETag, Last-Modified, suggested file
   name (Content-Disposition / final URL after redirects), with a 1-byte Range
@@ -39,21 +45,22 @@ tested, and what remains.
 PhantomDownloadManager/
 ├── PhantomDM.sln
 ├── src/
+│   ├── PhantomDM.App/             WPF UI (MVVM, ar/en RTL, tray, scheduler)
 │   ├── PhantomDM.Domain/          Entities, enums, exceptions
 │   ├── PhantomDM.Shared/          File-name sanitizing, categories, hashing
-│   ├── PhantomDM.Application/     Engine/repository contracts, options
+│   ├── PhantomDM.Application/     Contracts, queue, limiter, scheduler, import/export
 │   ├── PhantomDM.DownloadEngine/  Segmented download engine
+│   ├── PhantomDM.Media/           HLS/DASH engine + media detection helpers
+│   ├── PhantomDM.BrowserIntegration/ Native Messaging host (com.phantomdm.host)
 │   ├── PhantomDM.Infrastructure/  SQLite repository
-│   └── PhantomDM.Cli/             Manual engine test harness (Phase 1)
+│   └── PhantomDM.Cli/             Manual engine test harness
 ├── tests/PhantomDM.Tests/         xUnit tests with an in-process HTTP simulation
-├── browser-extensions/            Phase 4 (not implemented yet)
-├── installer/                     Phase 6 (not implemented yet)
-├── assets/                        Phase 2+ (icons/themes, not implemented yet)
-└── docs/                          Architecture notes
+├── browser-extensions/            Chrome/Edge (MV3) + Firefox (MV2) + shared logic
+├── installer/                     Inno Setup script + build notes
+└── docs/                          Architecture + media detection notes
 ```
 
-The WPF application project (`PhantomDM.App`) will be added in Phase 2; the
-engine is deliberately UI-independent so the interface can be built (or
+The engine is deliberately UI-independent so the interface can be built (or
 replaced) without touching download logic.
 
 ## Building and testing

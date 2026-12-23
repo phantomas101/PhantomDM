@@ -80,6 +80,7 @@ public partial class App : System.Windows.Application
         var mediaInbox = new MediaInboxService(_log);
         var mediaDownloads = new MediaDownloadService(httpFactory, localization, _log);
         var dialogs = new DialogService();
+        var updates = new UpdateService(settings, localization, _log);
 
         _services = new AppServices
         {
@@ -96,6 +97,7 @@ public partial class App : System.Windows.Application
             MediaInbox = mediaInbox,
             MediaDownloads = mediaDownloads,
             Dialogs = dialogs,
+            Updates = updates,
         };
         dialogs.Attach(_services);
 

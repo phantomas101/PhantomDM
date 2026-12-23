@@ -141,6 +141,7 @@ public sealed class MainViewModel : ObservableObject
         MediaInspectorCommand = new RelayCommand(() => _services.Dialogs.ShowMediaInspector(OwnerWindow));
         HashCommand = new RelayCommand(() => _services.Dialogs.ShowHash(OwnerWindow, SelectedItem));
         AboutCommand = new RelayCommand(() => _services.Dialogs.ShowAbout(OwnerWindow));
+        CheckForUpdatesCommand = new AsyncRelayCommand(() => _services.Updates.CheckAsync(OwnerWindow), onError: ShowError);
         OpenLogFolderCommand = new RelayCommand(() => SystemIntegration.OpenFolder(AppPaths.LogsDirectory));
         ImportTxtCommand = new AsyncRelayCommand(ImportTxtAsync, onError: ShowError);
         ImportJsonCommand = new AsyncRelayCommand(ImportJsonAsync, onError: ShowError);
@@ -229,6 +230,7 @@ public sealed class MainViewModel : ObservableObject
     public RelayCommand MediaInspectorCommand { get; }
     public RelayCommand HashCommand { get; }
     public RelayCommand AboutCommand { get; }
+    public AsyncRelayCommand CheckForUpdatesCommand { get; }
     public RelayCommand OpenLogFolderCommand { get; }
     public AsyncRelayCommand ImportTxtCommand { get; }
     public AsyncRelayCommand ImportJsonCommand { get; }

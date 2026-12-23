@@ -240,4 +240,9 @@
     <sys:String x:Key="Str_MediaDownloadComplete">اكتمل تنزيل الوسائط:</sys:String>
     <sys:String x:Key="Str_MediaProtectedRefused">هذا البث محمي (DRM/مشفر). PhantomDM ينزّل البث غير المحمي فقط.</sys:String>
     <sys:String x:Key="Str_MediaDownloadFailed">فشل تنزيل الوسائط:</sys:String>
+    <sys:String x:Key="Str_CheckForUpdates">التحقق من التحديثات...</sys:String>
+    <sys:String x:Key="Str_UpdateNotConfigured">لا يوجد خادم تحديثات مُعدّ. PhantomDM يأتي بدون خادم تحديثات؛ عيّن رابط HTTPS لخلاصة التحديثات في الإعدادات لتفعيل التحقق.</sys:String>
+    <sys:String x:Key="Str_UpdateUpToDate">PhantomDM {0} محدّث لآخر إصدار.</sys:String>
+    <sys:String x:Key="Str_UpdateAvailable">يوجد تحديث: {0} -> {1}. تنزيله وتثبيته الآن؟</sys:String>
+    <sys:String x:Key="Str_UpdateFailed">فشل التحقق من التحديثات:</sys:String>
 </ResourceDictionary>

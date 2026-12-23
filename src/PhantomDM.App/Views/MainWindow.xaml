@@ -53,6 +53,7 @@
             </MenuItem>
             <MenuItem Header="{DynamicResource Str_Help}">
                 <MenuItem Header="{DynamicResource Str_OpenLogFolder}" Command="{Binding OpenLogFolderCommand}"/>
+                <MenuItem Header="{DynamicResource Str_CheckForUpdates}" Command="{Binding CheckForUpdatesCommand}"/>
                 <MenuItem Header="{DynamicResource Str_About}" Command="{Binding AboutCommand}"/>
             </MenuItem>
         </Menu>

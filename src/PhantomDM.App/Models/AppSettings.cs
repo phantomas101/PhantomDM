@@ -6,7 +6,10 @@ namespace PhantomDM.App.Models;
 /// <summary>All user settings, persisted as one JSON document in the SQLite Settings table.</summary>
 public sealed class AppSettings
 {
-    public string Language { get; set; } = "en";          // "en" | "ar"
+    public string Language { get; set; } = "en";
+
+    /// <summary>Optional HTTPS update feed URL. Empty = update checker inactive (no update server ships with PhantomDM).</summary>
+    public string UpdateFeedUrl { get; set; } = string.Empty;          // "en" | "ar"
     public string Theme { get; set; } = "Dark";           // "Light" | "Dark"
     public string DefaultFolder { get; set; } = string.Empty;
     public string LastFolder { get; set; } = string.Empty;

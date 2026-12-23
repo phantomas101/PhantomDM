@@ -240,4 +240,9 @@ Version 1.0</sys:String>
     <sys:String x:Key="Str_MediaDownloadComplete">Media download complete:</sys:String>
     <sys:String x:Key="Str_MediaProtectedRefused">This stream is protected (DRM/encrypted). PhantomDM only downloads unprotected streams.</sys:String>
     <sys:String x:Key="Str_MediaDownloadFailed">Media download failed:</sys:String>
+    <sys:String x:Key="Str_CheckForUpdates">Check for Updates...</sys:String>
+    <sys:String x:Key="Str_UpdateNotConfigured">No update server is configured. PhantomDM ships without one; set an HTTPS update feed URL in settings to enable update checks.</sys:String>
+    <sys:String x:Key="Str_UpdateUpToDate">PhantomDM {0} is up to date.</sys:String>
+    <sys:String x:Key="Str_UpdateAvailable">Update available: {0} -> {1}. Download and install it now?</sys:String>
+    <sys:String x:Key="Str_UpdateFailed">Update check failed:</sys:String>
 </ResourceDictionary>

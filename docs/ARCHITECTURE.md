@@ -66,3 +66,44 @@ Segment workers are async tasks over one shared `HttpClient`
 decompression). Buffers come from `ArrayPool`. Progress events are throttled
 (default 250 ms) with a smoothed speed estimate, so a future UI never
 repaints per byte.
+
+
+## UI, queue, limiter, scheduler (Phases 2-3)
+
+`PhantomDM.App` is a hand-rolled MVVM WPF app (no external MVVM/DI packages).
+`DownloadQueueService` pre-creates queued records and runs them through
+`engine.ResumeAsync(id)` so user category/folder survive; max-simultaneous,
+priorities, move/start-now, pause=cancel-token. Speed limiting is a token
+bucket in a `DelegatingHandler` wrapping the engine's injected `HttpClient`:
+one shared global bucket (aggregate cap) plus per-download buckets; proxy
+from settings, TLS verification never disabled. Scheduler tasks, settings,
+window/column layout persist as JSON in the SQLite Settings table; proxy
+password is DPAPI-protected. Tray via WinForms `NotifyIcon` interop.
+Application-layer logic (queue manager, token bucket, scheduler evaluation,
+import/export, hashing) also exists as tested pure logic in
+`PhantomDM.Application/{Queue,Limiting,Scheduling,ImportExport}`.
+
+## Browser integration + media (Phases 4-5)
+
+Extensions (Chrome/Edge MV3, Firefox MV2) observe media via `webRequest`
+headers, keep a per-tab deduped/grouped registry (HLS/DASH segments are
+suppressed, never listed individually), show a shadow-DOM floating
+button/panel with confirmed facts only, and capture browser downloads only
+after the native host confirms. `PhantomDM.NativeHost` speaks length-prefixed
+JSON, validates http/https, strips Cookie/Authorization, forwards
+newline-JSON to the app's `PhantomDM.MediaInbox` named pipe, and spools to
+`%LocalAppData%\PhantomDM\inbox` when the app is closed (imported on next
+start). The Media Inspector lists detected media grouped by page; HLS/DASH
+items download through `PhantomDM.Media`: master/media playlist and MPD
+parsing, variant/representation selection, relative URLs, segment
+retry/resume (sidecar state)/order verification, separate audio/subtitle
+tracks, FFmpeg stream-copy mux when present (separate tracks + explicit
+status otherwise). Encrypted HLS and DRM DASH are refused before any segment
+fetch. See `docs/MEDIA_DETECTION.md` for limits and the testing matrix.
+
+## Updates (Phase 6)
+
+`UpdateService` is inactive until the user sets an HTTPS update-feed URL in
+settings (no update server ships, no fake URLs). It compares versions,
+downloads the package, verifies SHA-256 from the feed, and launches the
+installer only after explicit user approval.
