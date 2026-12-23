@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PhantomDM options</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<h1>PhantomDM extension options</h1>
+
+<section>
+  <h2>Browser download capture</h2>
+  <label><input type="radio" name="capture-mode" value="ask">
+    Ask each time (recommended)</label>
+  <label><input type="radio" name="capture-mode" value="always">
+    Always send capturable downloads to PhantomDM</label>
+  <label><input type="radio" name="capture-mode" value="never">
+    Never capture — only use the button, popup and context menus</label>
+  <p class="muted">If PhantomDM is not reachable, the browser download always
+  proceeds normally. A browser download is cancelled only after PhantomDM
+  confirms it queued the file.</p>
+</section>
+
+<section>
+  <h2>Minimum size</h2>
+  <label>Ignore browser downloads smaller than
+    <input type="number" id="min-size" min="0" step="1"> MB (0 = capture any size)</label>
+</section>
+
+<section>
+  <h2>Sites</h2>
+  <label>Blocklist — never capture on these hosts (one per line,
+    subdomains included)
+    <textarea id="blocklist" rows="4" placeholder="example.com"></textarea></label>
+  <label>Allowlist — if filled, capture only on these hosts (one per line)
+    <textarea id="allowlist" rows="4" placeholder="files.example.org"></textarea></label>
+  <p class="muted">Per-site toggles from the popup/context menu apply on top
+  of these lists. The floating button can be hidden per site from its panel.</p>
+</section>
+
+<section>
+  <h2>Connection</h2>
+  <p id="host-status" class="muted">Checking…</p>
+  <p class="muted">Extension ID: <code id="extension-id">—</code><br>
+  The native-host manifest installed with PhantomDM must list this ID under
+  <code>allowed_origins</code> (Chrome/Edge). See the extension README if the
+  app is not reachable.</p>
+</section>
+
+<button id="save">Save</button>
+<span id="saved" class="muted"></span>
+
+<script src="options.js"></script>
+</body>
+</html>

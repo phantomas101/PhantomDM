@@ -1,0 +1,9 @@
+{
+  "name": "com.phantomdm.nativehost",
+  "description": "PhantomDM download manager native messaging host",
+  "path": "__HOST_PATH__",
+  "type": "stdio",
+  "allowed_extensions": [
+    "__EXTENSION_ID__"
+  ]
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PhantomDM</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1>PhantomDM</h1>
+  <span id="host-status" class="status">Checking app…</span>
+</header>
+
+<section>
+  <label class="toggle">
+    <input type="checkbox" id="site-capture">
+    Capture downloads on <span id="site-host">this site</span>
+  </label>
+</section>
+
+<section>
+  <h2>Detected media on this tab</h2>
+  <div id="media-list"><p class="muted">Nothing detected yet. Play a video or reload the page.</p></div>
+  <button id="open-inspector" class="secondary">Open Media Inspector in PhantomDM</button>
+</section>
+
+<section>
+  <h2>Link grabber</h2>
+  <button id="grab-links" class="secondary">Collect links from this page</button>
+  <div id="grabber" hidden>
+    <div id="grabber-filters"></div>
+    <p class="muted" id="grabber-count"></p>
+    <div id="grabber-list"></div>
+    <button id="grabber-send">Send selected to PhantomDM</button>
+  </div>
+</section>
+
+<footer>
+  <a href="#" id="open-options">Options</a>
+  <span class="muted">Local only — no analytics.</span>
+</footer>
+
+<script src="detection.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

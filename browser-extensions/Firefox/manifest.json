@@ -1,0 +1,59 @@
+{
+  "background": {
+    "persistent": true,
+    "scripts": [
+      "detection.js",
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "PhantomDM",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "phantomdm@phantomas101",
+      "strict_min_version": "109.0"
+    }
+  },
+  "content_scripts": [
+    {
+      "all_frames": false,
+      "js": [
+        "detection.js",
+        "content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "Send downloads and detected media to the PhantomDM desktop app. No analytics, no history collection.",
+  "manifest_version": 2,
+  "name": "PhantomDM — Download Manager",
+  "options_ui": {
+    "open_in_tab": true,
+    "page": "options.html"
+  },
+  "permissions": [
+    "downloads",
+    "contextMenus",
+    "nativeMessaging",
+    "webRequest",
+    "tabs",
+    "storage",
+    "notifications",
+    "<all_urls>"
+  ],
+  "version": "0.1.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

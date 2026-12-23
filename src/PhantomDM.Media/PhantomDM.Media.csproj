@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>PhantomDM.Media</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PhantomDM.Application\PhantomDM.Application.csproj" />
+    <ProjectReference Include="..\PhantomDM.Domain\PhantomDM.Domain.csproj" />
+    <ProjectReference Include="..\PhantomDM.Shared\PhantomDM.Shared.csproj" />
+  </ItemGroup>
+</Project>

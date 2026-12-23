@@ -1,0 +1,8 @@
+body{font-family:system-ui,"Segoe UI",Arial,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;background:#17141f;color:#f2f0fa}
+h1{font-size:20px}h2{font-size:15px;color:#cfc6f2;margin-top:24px}
+label{display:block;margin:8px 0;font-size:14px}
+textarea{width:100%;margin-top:4px;background:#241e38;color:#f2f0fa;border:1px solid #352d4d;border-radius:8px;padding:8px}
+input[type=number]{width:70px;background:#241e38;color:#f2f0fa;border:1px solid #352d4d;border-radius:6px;padding:4px}
+.muted{color:#a99fd0;font-size:13px}
+button{background:#5b3df5;color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+code{background:#241e38;padding:1px 5px;border-radius:4px}

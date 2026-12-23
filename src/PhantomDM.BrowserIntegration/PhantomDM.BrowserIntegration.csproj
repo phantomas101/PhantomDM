@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>PhantomDM.NativeHost</AssemblyName>
+    <RootNamespace>PhantomDM.BrowserIntegration</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="manifests\**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="install-native-host.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="install-native-host.bat" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="README.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+body{font-family:system-ui,"Segoe UI",Arial,sans-serif;width:340px;margin:0;padding:12px;background:#17141f;color:#f2f0fa}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:16px;margin:0}h2{font-size:13px;margin:14px 0 6px;color:#cfc6f2}
+.status{font-size:11px;color:#a99fd0}.status.ok{color:#7ee2a0}.status.bad{color:#ff9d9d}
+.muted{color:#a99fd0;font-size:12px}
+.toggle{font-size:12px;display:block;margin-top:8px}
+button{background:#5b3df5;color:#fff;border:0;border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer}
+button.secondary{background:#2a2340;color:#e6e0ff}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #2a2340}
+.meta{flex:1;min-width:0}.name{font-size:12px;word-break:break-all}
+.sub{font-size:11px;color:#a99fd0}
+#grabber-filters label{font-size:11px;margin-right:8px;display:inline-block}
+#grabber-list{max-height:160px;overflow:auto;font-size:11px;margin:6px 0}
+#grabber-list label{display:block;padding:2px 0;word-break:break-all}
+footer{margin-top:14px;display:flex;justify-content:space-between;font-size:11px}
+footer a{color:#b7a8ff}

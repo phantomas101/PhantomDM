@@ -20,5 +20,7 @@
     <ProjectReference Include="..\..\src\PhantomDM.DownloadEngine\PhantomDM.DownloadEngine.csproj" />
     <ProjectReference Include="..\..\src\PhantomDM.Infrastructure\PhantomDM.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\PhantomDM.Shared\PhantomDM.Shared.csproj" />
+    <ProjectReference Include="..\..\src\PhantomDM.Media\PhantomDM.Media.csproj" />
+    <ProjectReference Include="..\..\src\PhantomDM.BrowserIntegration\PhantomDM.BrowserIntegration.csproj" />
   </ItemGroup>
 </Project>
