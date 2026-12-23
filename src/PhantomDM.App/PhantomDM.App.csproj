@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>PhantomDM.App</RootNamespace>
+    <AssemblyName>PhantomDM</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\phantomdm.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PhantomDM.Application\PhantomDM.Application.csproj" />
+    <ProjectReference Include="..\PhantomDM.Domain\PhantomDM.Domain.csproj" />
+    <ProjectReference Include="..\PhantomDM.DownloadEngine\PhantomDM.DownloadEngine.csproj" />
+    <ProjectReference Include="..\PhantomDM.Infrastructure\PhantomDM.Infrastructure.csproj" />
+    <ProjectReference Include="..\PhantomDM.Shared\PhantomDM.Shared.csproj" />
+    <ProjectReference Include="..\PhantomDM.Media\PhantomDM.Media.csproj" />
+  </ItemGroup>
+</Project>

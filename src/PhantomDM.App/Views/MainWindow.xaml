@@ -1,0 +1,196 @@
+<Window x:Class="PhantomDM.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PhantomDM" Width="1180" Height="680" MinWidth="820" MinHeight="460"
+        AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver"
+        Closing="OnClosing" StateChanged="OnStateChanged">
+    <DockPanel>
+        <!-- Menu -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="{DynamicResource Str_File}">
+                <MenuItem Header="{DynamicResource Str_AddUrl}" Command="{Binding AddUrlCommand}" InputGestureText="Ctrl+N"/>
+                <MenuItem Header="{DynamicResource Str_AddBulk}" Command="{Binding AddBulkCommand}"/>
+                <Separator/>
+                <MenuItem Header="{DynamicResource Str_ImportTxt}" Command="{Binding ImportTxtCommand}"/>
+                <MenuItem Header="{DynamicResource Str_ImportJson}" Command="{Binding ImportJsonCommand}"/>
+                <MenuItem Header="{DynamicResource Str_ExportJson}" Command="{Binding ExportJsonCommand}"/>
+                <MenuItem Header="{DynamicResource Str_ExportCsv}" Command="{Binding ExportCsvCommand}"/>
+                <Separator/>
+                <MenuItem Header="{DynamicResource Str_Exit}" Command="{Binding ExitCommand}"/>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Str_Downloads}">
+                <MenuItem Header="{DynamicResource Str_Start}" Command="{Binding StartCommand}"/>
+                <MenuItem Header="{DynamicResource Str_StartNow}" Command="{Binding StartNowCommand}"/>
+                <MenuItem Header="{DynamicResource Str_Pause}" Command="{Binding PauseCommand}"/>
+                <MenuItem Header="{DynamicResource Str_Stop}" Command="{Binding StopCommand}"/>
+                <MenuItem Header="{DynamicResource Str_Resume}" Command="{Binding ResumeCommand}"/>
+                <MenuItem Header="{DynamicResource Str_Retry}" Command="{Binding RetryCommand}"/>
+                <MenuItem Header="{DynamicResource Str_Restart}" Command="{Binding RestartCommand}"/>
+                <Separator/>
+                <MenuItem Header="{DynamicResource Str_PauseAll}" Command="{Binding PauseAllCommand}"/>
+                <MenuItem Header="{DynamicResource Str_ResumeAll}" Command="{Binding ResumeAllCommand}"/>
+                <MenuItem Header="{DynamicResource Str_StopAll}" Command="{Binding StopAllCommand}"/>
+                <Separator/>
+                <MenuItem Header="{DynamicResource Str_MoveUp}" Command="{Binding MoveUpCommand}"/>
+                <MenuItem Header="{DynamicResource Str_MoveDown}" Command="{Binding MoveDownCommand}"/>
+                <MenuItem Header="{DynamicResource Str_MoveTop}" Command="{Binding MoveTopCommand}"/>
+                <MenuItem Header="{DynamicResource Str_MoveBottom}" Command="{Binding MoveBottomCommand}"/>
+                <Separator/>
+                <MenuItem Header="{DynamicResource Str_DeleteCompleted}" Command="{Binding DeleteCompletedCommand}"/>
+                <MenuItem Header="{DynamicResource Str_HashVerify}" Command="{Binding HashCommand}"/>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Str_View}">
+                <MenuItem x:Name="ColumnsMenu" Header="{DynamicResource Str_Columns}"/>
+                <Separator/>
+                <MenuItem Header="{DynamicResource Str_MediaInspector}" Command="{Binding MediaInspectorCommand}"/>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Str_Scheduler}">
+                <MenuItem Header="{DynamicResource Str_Scheduler}" Command="{Binding SchedulerCommand}"/>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Str_Options}">
+                <MenuItem Header="{DynamicResource Str_Options}" Command="{Binding OptionsCommand}"/>
+                <MenuItem x:Name="SpeedMenu" Header="{DynamicResource Str_SpeedLimiter}"/>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Str_Help}">
+                <MenuItem Header="{DynamicResource Str_OpenLogFolder}" Command="{Binding OpenLogFolderCommand}"/>
+                <MenuItem Header="{DynamicResource Str_About}" Command="{Binding AboutCommand}"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Toolbar -->
+        <ToolBar DockPanel.Dock="Top">
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding AddUrlCommand}"
+                    Content="{DynamicResource Str_AddUrl}"/>
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding StartCommand}"
+                    Content="{DynamicResource Str_Start}"/>
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding PauseCommand}"
+                    Content="{DynamicResource Str_Pause}"/>
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding StopCommand}"
+                    Content="{DynamicResource Str_Stop}"/>
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding ResumeCommand}"
+                    Content="{DynamicResource Str_Resume}"/>
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding DeleteCommand}"
+                    Content="{DynamicResource Str_Delete}"/>
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding DeleteCompletedCommand}"
+                    Content="{DynamicResource Str_DeleteCompleted}"/>
+            <Separator/>
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding SchedulerCommand}"
+                    Content="{DynamicResource Str_Scheduler}"/>
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding OptionsCommand}"
+                    Content="{DynamicResource Str_Options}"/>
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding GlobalSpeedLimitCommand}"
+                    Content="{DynamicResource Str_SpeedLimiter}"/>
+            <Button Style="{StaticResource ToolbarButton}" Command="{Binding MediaInspectorCommand}"
+                    Content="{DynamicResource Str_MediaInspector}"/>
+        </ToolBar>
+
+        <!-- Status bar -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <TextBlock Text="{Binding StatusBarText}" FlowDirection="LeftToRight"/>
+        </StatusBar>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SidebarColumn" Width="210" MinWidth="140"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <ListBox x:Name="SidebarList" Grid.Column="0" ItemsSource="{Binding SidebarItems}"
+                     SelectedItem="{Binding SelectedSidebar}" BorderThickness="0,0,1,0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding Count}"
+                                       Style="{StaticResource MutedText}" Margin="8,0,0,0"/>
+                            <TextBlock x:Name="Label" Text="{Binding LabelKey, Converter={StaticResource ResourceKeyConverter}}"/>
+                        </DockPanel>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsHeader}" Value="True">
+                                <Setter TargetName="Label" Property="FontWeight" Value="Bold"/>
+                                <Setter TargetName="Label" Property="Margin" Value="0,10,0,2"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch"/>
+
+            <!-- Downloads -->
+            <DockPanel Grid.Column="2">
+                <TextBox DockPanel.Dock="Top" Margin="8" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="{DynamicResource Str_SearchHint}"/>
+                <DataGrid x:Name="DownloadsGrid" ItemsSource="{Binding DownloadsView}"
+                          SelectedItem="{Binding SelectedItem}"
+                          AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                          IsReadOnly="True" SelectionMode="Extended"
+                          EnableRowVirtualization="True" EnableColumnVirtualization="True"
+                          VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                          CanUserSortColumns="True" CanUserReorderColumns="True" CanUserResizeColumns="True"
+                          SelectionChanged="OnSelectionChanged" MouseDoubleClick="OnRowDoubleClick"
+                          ContextMenuOpening="OnContextMenuOpening">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="ColFileName" Width="260"
+                            Header="{DynamicResource Str_ColFileName}" Binding="{Binding FileName}"
+                            SortMemberPath="FileName"/>
+                        <DataGridTextColumn x:Name="ColSize" Width="95"
+                            Header="{DynamicResource Str_ColSize}" Binding="{Binding SizeText}"
+                            SortMemberPath="FileSize"/>
+                        <DataGridTextColumn x:Name="ColDownloaded" Width="95"
+                            Header="{DynamicResource Str_ColDownloaded}" Binding="{Binding DownloadedText}"
+                            SortMemberPath="DownloadedBytes"/>
+                        <DataGridTemplateColumn x:Name="ColProgress" Width="150"
+                            Header="{DynamicResource Str_ColProgress}" SortMemberPath="Percent">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding Percent, Mode=OneWay}"
+                                                     IsIndeterminate="{Binding IsIndeterminate}"/>
+                                        <TextBlock Text="{Binding PercentText}" HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" FontSize="11"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn x:Name="ColStatus" Width="105"
+                            Header="{DynamicResource Str_ColStatus}" SortMemberPath="Status">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Status, Converter={StaticResource StatusTextConverter}}"
+                                               Foreground="{Binding Status, Converter={StaticResource StatusBrushConverter}}"
+                                               FontWeight="SemiBold"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn x:Name="ColSpeed" Width="95"
+                            Header="{DynamicResource Str_ColSpeed}" Binding="{Binding SpeedText}"
+                            SortMemberPath="SpeedBps"/>
+                        <DataGridTextColumn x:Name="ColEta" Width="95"
+                            Header="{DynamicResource Str_ColEta}" Binding="{Binding EtaText}"/>
+                        <DataGridTextColumn x:Name="ColConnections" Width="80"
+                            Header="{DynamicResource Str_ColConnections}" Binding="{Binding ActiveConnections}"
+                            SortMemberPath="ActiveConnections"/>
+                        <DataGridTextColumn x:Name="ColCategory" Width="100"
+                            Header="{DynamicResource Str_ColCategory}" Binding="{Binding CategoryName, Converter={StaticResource CategoryNameConverter}}"
+                            SortMemberPath="CategoryName"/>
+                        <DataGridTextColumn x:Name="ColDateAdded" Width="125"
+                            Header="{DynamicResource Str_ColDateAdded}"
+                            Binding="{Binding CreatedAt, Converter={StaticResource DateTimeConverter}}"
+                            SortMemberPath="CreatedAt"/>
+                        <DataGridTextColumn x:Name="ColDateCompleted" Width="125"
+                            Header="{DynamicResource Str_ColDateCompleted}"
+                            Binding="{Binding CompletedAt, Converter={StaticResource DateTimeConverter}}"
+                            SortMemberPath="CompletedAt"/>
+                        <DataGridTextColumn x:Name="ColSaveLocation" Width="220"
+                            Header="{DynamicResource Str_ColSaveLocation}" Binding="{Binding SaveLocation}"
+                            SortMemberPath="SaveLocation"/>
+                        <DataGridTextColumn x:Name="ColDomain" Width="130"
+                            Header="{DynamicResource Str_ColDomain}" Binding="{Binding SourceDomain}"
+                            SortMemberPath="SourceDomain"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Window>

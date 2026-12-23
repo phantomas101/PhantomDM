@@ -1,0 +1,31 @@
+<Window x:Class="PhantomDM.App.Views.HashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Str_HashTitle}" Width="560" SizeToContent="Height"
+        ResizeMode="NoResize" ShowInTaskbar="False">
+    <StackPanel Margin="16">
+        <TextBlock Text="{DynamicResource Str_HashFile}" Margin="0,0,0,4"/>
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Margin="6,0,0,0" Command="{Binding BrowseCommand}"
+                    Content="{DynamicResource Str_Browse}"/>
+            <TextBox Text="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"/>
+        </DockPanel>
+        <TextBlock Text="{DynamicResource Str_HashAlgorithm}" Margin="0,12,0,4"/>
+        <ComboBox ItemsSource="{Binding Algorithms}" SelectedIndex="{Binding AlgorithmIndex}"
+                  Width="180" HorizontalAlignment="Left"/>
+        <TextBlock Text="{DynamicResource Str_HashExpected}" Margin="0,12,0,4"/>
+        <TextBox Text="{Binding ExpectedHash, UpdateSourceTrigger=PropertyChanged}"
+                 FlowDirection="LeftToRight" FontFamily="Consolas"/>
+        <TextBlock Text="{DynamicResource Str_HashComputed}" Margin="0,12,0,4"/>
+        <TextBox Text="{Binding ComputedHash, Mode=OneWay}" IsReadOnly="True"
+                 FlowDirection="LeftToRight" FontFamily="Consolas"/>
+        <ProgressBar Margin="0,12,0,0" Minimum="0" Maximum="100" Value="{Binding Progress, Mode=OneWay}"/>
+        <TextBlock Text="{Binding ResultText}" Margin="0,10,0,0" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Style="{StaticResource AccentButton}" Command="{Binding ComputeCommand}"
+                    Content="{DynamicResource Str_HashCompute}"/>
+            <Button Command="{Binding CancelCommand}" Content="{DynamicResource Str_Cancel}"/>
+            <Button Click="OnClose" Content="{DynamicResource Str_Close}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

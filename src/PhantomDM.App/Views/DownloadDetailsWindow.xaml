@@ -1,0 +1,83 @@
+<Window x:Class="PhantomDM.App.Views.DownloadDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:PhantomDM.App.Controls"
+        Title="{DynamicResource Str_DetailsTitle}" Width="620" SizeToContent="Height"
+        ResizeMode="NoResize" ShowInTaskbar="False">
+    <StackPanel Margin="16">
+        <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Text="{Binding Item.Url}" Style="{StaticResource MutedText}"
+                   FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis" Margin="0,2,0,10"/>
+
+        <controls:SegmentedProgressBar Height="20" Segments="{Binding Segments}"
+                                       TotalBytes="{Binding Item.FileSize}"/>
+        <Grid Margin="0,4,0,10">
+            <TextBlock Text="{Binding DownloadedText}" HorizontalAlignment="Left"/>
+            <TextBlock Text="{Binding SizeText}" HorizontalAlignment="Right"/>
+        </Grid>
+
+        <controls:SpeedGraph x:Name="Graph" Height="110" Samples="{Binding SpeedSamples}"/>
+
+        <Grid Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Str_ColStatus}" Style="{StaticResource MutedText}"/>
+                <TextBlock Text="{Binding StatusText}" Margin="8,0,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Str_CurrentSpeed}" Style="{StaticResource MutedText}"/>
+                <TextBlock Text="{Binding CurrentSpeedText}" Margin="8,0,0,0" FlowDirection="LeftToRight"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Str_AverageSpeed}" Style="{StaticResource MutedText}"/>
+                <TextBlock Text="{Binding AverageSpeedText}" Margin="8,0,0,0" FlowDirection="LeftToRight"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Str_MaxSpeed}" Style="{StaticResource MutedText}"/>
+                <TextBlock Text="{Binding MaxSpeedText}" Margin="8,0,0,0" FlowDirection="LeftToRight"/>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Str_Elapsed}" Style="{StaticResource MutedText}"/>
+                <TextBlock Text="{Binding ElapsedText}" Margin="8,0,0,0" FlowDirection="LeftToRight"/>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Str_Remaining}" Style="{StaticResource MutedText}"/>
+                <TextBlock Text="{Binding RemainingText}" Margin="8,0,0,0" FlowDirection="LeftToRight"/>
+            </StackPanel>
+            <StackPanel Grid.Row="3" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Str_ColConnections}" Style="{StaticResource MutedText}"/>
+                <TextBlock Text="{Binding ConnectionsText}" Margin="8,0,0,0" FlowDirection="LeftToRight"/>
+            </StackPanel>
+            <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Str_Server}" Style="{StaticResource MutedText}"/>
+                <TextBlock Text="{Binding ServerText}" Margin="8,0,0,0" FlowDirection="LeftToRight"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBlock Text="{DynamicResource Str_ColSaveLocation}" Style="{StaticResource MutedText}"/>
+            <TextBlock Text="{Binding SaveLocationText}" Margin="8,0,0,0"
+                       FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+        <TextBlock Text="{Binding Item.ErrorMessage}" Foreground="{DynamicResource BrushDanger}"
+                   TextWrapping="Wrap" Margin="0,8,0,0"
+                   Visibility="{Binding Item.ErrorMessage, Converter={StaticResource NullToVisibilityConverter}}"/>
+
+        <WrapPanel Margin="0,16,0,0" HorizontalAlignment="Right">
+            <Button Command="{Binding PauseCommand}" Content="{DynamicResource Str_Pause}"/>
+            <Button Command="{Binding ResumeCommand}" Content="{DynamicResource Str_Resume}"/>
+            <Button Command="{Binding CancelCommand}" Content="{DynamicResource Str_Stop}"/>
+            <Button Command="{Binding RetryCommand}" Content="{DynamicResource Str_Retry}"/>
+            <Button Command="{Binding OpenFileCommand}" Content="{DynamicResource Str_OpenFile}"/>
+            <Button Command="{Binding OpenFolderCommand}" Content="{DynamicResource Str_OpenFolder}"/>
+            <Button Command="{Binding CopyUrlCommand}" Content="{DynamicResource Str_CopyUrl}"/>
+            <Button Click="OnClose" Content="{DynamicResource Str_Close}"/>
+        </WrapPanel>
+    </StackPanel>
+</Window>

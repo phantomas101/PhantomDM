@@ -1,0 +1,163 @@
+<Window x:Class="PhantomDM.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Str_SettingsTitle}" Width="640" Height="560"
+        ShowInTaskbar="False">
+    <DockPanel Margin="12">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Style="{StaticResource AccentButton}" Click="OnSave" Content="{DynamicResource Str_Save}"/>
+            <Button Click="OnCancel" Content="{DynamicResource Str_Cancel}"/>
+        </StackPanel>
+        <TabControl>
+            <TabItem Header="{DynamicResource Str_TabGeneral}">
+                <StackPanel Margin="12">
+                    <TextBlock Text="{DynamicResource Str_Language}" Margin="0,0,0,4"/>
+                    <ComboBox SelectedIndex="{Binding LanguageIndex}" Width="220" HorizontalAlignment="Left">
+                        <ComboBoxItem Content="English"/>
+                        <ComboBoxItem Content="العربية"/>
+                    </ComboBox>
+                    <TextBlock Text="{DynamicResource Str_Theme}" Margin="0,14,0,4"/>
+                    <ComboBox SelectedIndex="{Binding ThemeIndex}" Width="220" HorizontalAlignment="Left">
+                        <ComboBoxItem Content="{DynamicResource Str_ThemeLight}"/>
+                        <ComboBoxItem Content="{DynamicResource Str_ThemeDark}"/>
+                    </ComboBox>
+                    <CheckBox IsChecked="{Binding StartWithWindows}" Margin="0,16,0,0"
+                              Content="{DynamicResource Str_StartWithWindows}"/>
+                    <CheckBox IsChecked="{Binding MinimizeToTray}" Content="{DynamicResource Str_MinimizeToTray}"/>
+                    <CheckBox IsChecked="{Binding CloseToTray}" Content="{DynamicResource Str_CloseToTray}"/>
+                    <CheckBox IsChecked="{Binding ConfirmOnExit}" Content="{DynamicResource Str_ConfirmOnExit}"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="{DynamicResource Str_TabDownloads}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <TextBlock Text="{DynamicResource Str_DefaultFolder}" Margin="0,0,0,4"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Margin="6,0,0,0"
+                                    Command="{Binding BrowseDefaultFolderCommand}"
+                                    Content="{DynamicResource Str_Browse}"/>
+                            <TextBox Text="{Binding DefaultFolder}" FlowDirection="LeftToRight"/>
+                        </DockPanel>
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource Str_MaxSimultaneous}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding MaxSimultaneous}" FlowDirection="LeftToRight"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="{DynamicResource Str_DefaultConnections}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding ConnectionOptions}"
+                                          SelectedItem="{Binding DefaultConnections}"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="{DynamicResource Str_CategoryFolders}" FontWeight="SemiBold" Margin="0,18,0,6"/>
+                        <ItemsControl ItemsSource="{Binding CategoryFolders}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" VerticalAlignment="Center"
+                                                   Text="{Binding LabelKey, Converter={StaticResource ResourceKeyConverter}}"/>
+                                        <TextBox Grid.Column="1" Text="{Binding Folder}" FlowDirection="LeftToRight"/>
+                                        <Button Grid.Column="2" Margin="6,0,0,0"
+                                                Command="{Binding DataContext.BrowseCategoryFolderCommand,
+                                                          RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"
+                                                Content="{DynamicResource Str_Browse}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{DynamicResource Str_TabConnection}">
+                <StackPanel Margin="12">
+                    <CheckBox IsChecked="{Binding ProxyEnabled}" Content="{DynamicResource Str_ProxyEnable}"/>
+                    <Grid Margin="0,10,0,0" IsEnabled="{Binding ProxyEnabled}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/><ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="120"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{DynamicResource Str_ProxyHost}" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding ProxyHost}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{DynamicResource Str_ProxyPort}" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding ProxyPort}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,10,0,0" IsEnabled="{Binding ProxyEnabled}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/><ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{DynamicResource Str_ProxyUser}" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding ProxyUser}" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{DynamicResource Str_ProxyPassword}" Margin="0,0,0,4"/>
+                            <PasswordBox x:Name="ProxyPasswordBox" FlowDirection="LeftToRight"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="{DynamicResource Str_GlobalSpeedLimit}" Margin="0,18,0,4"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Text="{Binding GlobalSpeedLimitKBps}" Width="140" FlowDirection="LeftToRight"/>
+                        <TextBlock Text="{DynamicResource Str_KBps}" Margin="8,0,0,0" VerticalAlignment="Center"
+                                   Style="{StaticResource MutedText}"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="{DynamicResource Str_TabAppearance}">
+                <StackPanel Margin="12">
+                    <TextBlock Text="{DynamicResource Str_Language}" Margin="0,0,0,4"/>
+                    <ComboBox SelectedIndex="{Binding LanguageIndex}" Width="220" HorizontalAlignment="Left">
+                        <ComboBoxItem Content="English"/>
+                        <ComboBoxItem Content="العربية"/>
+                    </ComboBox>
+                    <TextBlock Text="{DynamicResource Str_Theme}" Margin="0,14,0,4"/>
+                    <ComboBox SelectedIndex="{Binding ThemeIndex}" Width="220" HorizontalAlignment="Left">
+                        <ComboBoxItem Content="{DynamicResource Str_ThemeLight}"/>
+                        <ComboBoxItem Content="{DynamicResource Str_ThemeDark}"/>
+                    </ComboBox>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="{DynamicResource Str_TabNotifications}">
+                <StackPanel Margin="12">
+                    <CheckBox IsChecked="{Binding NotifyOnComplete}" Content="{DynamicResource Str_NotifyComplete}"/>
+                    <CheckBox IsChecked="{Binding NotifyOnFail}" Content="{DynamicResource Str_NotifyFail}"/>
+                    <CheckBox IsChecked="{Binding SoundOnComplete}" Content="{DynamicResource Str_SoundComplete}"/>
+                    <CheckBox IsChecked="{Binding SoundOnFail}" Content="{DynamicResource Str_SoundFail}"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="{DynamicResource Str_TabAdvanced}">
+                <StackPanel Margin="12">
+                    <Button Command="{Binding OpenLogFolderCommand}" HorizontalAlignment="Left"
+                            Content="{DynamicResource Str_OpenLogFolder}"/>
+                    <Button Command="{Binding CleanTempCommand}" HorizontalAlignment="Left"
+                            Content="{DynamicResource Str_CleanTemp}"/>
+                    <Button Command="{Binding ExportSettingsCommand}" HorizontalAlignment="Left"
+                            Content="{DynamicResource Str_ExportSettings}"/>
+                    <Button Command="{Binding ImportSettingsCommand}" HorizontalAlignment="Left"
+                            Content="{DynamicResource Str_ImportSettings}"/>
+                    <Button Command="{Binding ResetSettingsCommand}" HorizontalAlignment="Left"
+                            Content="{DynamicResource Str_ResetSettings}"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

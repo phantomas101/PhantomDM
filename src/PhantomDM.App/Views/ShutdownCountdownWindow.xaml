@@ -1,0 +1,15 @@
+<Window x:Class="PhantomDM.App.Views.ShutdownCountdownWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PhantomDM" Width="460" SizeToContent="Height"
+        ResizeMode="NoResize" Topmost="True">
+    <StackPanel Margin="16">
+        <TextBlock x:Name="BodyText" TextWrapping="Wrap" FontSize="14"/>
+        <ProgressBar x:Name="CountdownBar" Margin="0,14,0,0" Minimum="0" Maximum="60" Value="60"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Style="{StaticResource AccentButton}" Click="OnCancel"
+                    Content="{DynamicResource Str_ShutdownCancel}"/>
+            <Button Click="OnNow" Content="{DynamicResource Str_ShutdownNow}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
