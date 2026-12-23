@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PhantomDM.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- xUnit v3 on Microsoft.Testing.Platform: the test project is a
+         self-contained executable, so `dotnet test` and direct execution
+         both work without the legacy VSTest host channel. -->
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+    <!-- Tests manage their own cancellation tokens (pause/resume scenarios). -->
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PhantomDM.Application\PhantomDM.Application.csproj" />
+    <ProjectReference Include="..\..\src\PhantomDM.Domain\PhantomDM.Domain.csproj" />
+    <ProjectReference Include="..\..\src\PhantomDM.DownloadEngine\PhantomDM.DownloadEngine.csproj" />
+    <ProjectReference Include="..\..\src\PhantomDM.Infrastructure\PhantomDM.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\PhantomDM.Shared\PhantomDM.Shared.csproj" />
+  </ItemGroup>
+</Project>

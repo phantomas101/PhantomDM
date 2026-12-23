@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PhantomDM.Cli</RootNamespace>
+    <AssemblyName>PhantomDM.Cli</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PhantomDM.Application\PhantomDM.Application.csproj" />
+    <ProjectReference Include="..\PhantomDM.Domain\PhantomDM.Domain.csproj" />
+    <ProjectReference Include="..\PhantomDM.DownloadEngine\PhantomDM.DownloadEngine.csproj" />
+    <ProjectReference Include="..\PhantomDM.Infrastructure\PhantomDM.Infrastructure.csproj" />
+    <ProjectReference Include="..\PhantomDM.Shared\PhantomDM.Shared.csproj" />
+  </ItemGroup>
+</Project>

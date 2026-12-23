@@ -1,0 +1,10 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.part
+phantomdm.db
+phantomdm.db-shm
+phantomdm.db-wal
