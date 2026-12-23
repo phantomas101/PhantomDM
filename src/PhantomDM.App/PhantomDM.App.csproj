@@ -9,7 +9,8 @@
     <RootNamespace>PhantomDM.App</RootNamespace>
     <AssemblyName>PhantomDM</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>Assets\phantomdm.ico</ApplicationIcon>
+    <!-- Icon is a binary asset; keep the build working where it is absent (e.g. source-only checkouts). -->
+    <ApplicationIcon Condition="Exists('Assets\phantomdm.ico')">Assets\phantomdm.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\PhantomDM.Application\PhantomDM.Application.csproj" />
