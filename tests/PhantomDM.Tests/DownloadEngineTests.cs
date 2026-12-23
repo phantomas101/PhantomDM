@@ -195,10 +195,10 @@ public sealed class DownloadEngineTests : IDisposable
             chunkSize: 8 * 1024, delayPerChunk: TimeSpan.FromMilliseconds(12)));
         var (engine, repository) = CreateEngine(server);
 
-        using var pause = new CancellationTokenSource(TimeSpan.FromMilliseconds(300));
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => engine.DownloadAsync(
+        await PauseDownloadAfterBytesAsync(
+            engine,
             new DownloadRequest(server.UriFor("slow.bin"), OutputDir, ConnectionCount: 4),
-            progress: null, pause.Token));
+            thresholdBytes: 256 * 1024);
 
         var paused = Assert.Single(await repository.GetAllDownloadsAsync());
         Assert.Equal(DownloadStatus.Paused, paused.Status);
@@ -233,10 +233,10 @@ public sealed class DownloadEngineTests : IDisposable
             chunkSize: 8 * 1024, delayPerChunk: TimeSpan.FromMilliseconds(12)));
         var (engine, repository) = CreateEngine(server);
 
-        using var pause = new CancellationTokenSource(TimeSpan.FromMilliseconds(300));
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => engine.DownloadAsync(
+        await PauseDownloadAfterBytesAsync(
+            engine,
             new DownloadRequest(server.UriFor("changing.bin"), OutputDir, ConnectionCount: 4),
-            progress: null, pause.Token));
+            thresholdBytes: 256 * 1024);
 
         var paused = Assert.Single(await repository.GetAllDownloadsAsync());
 
@@ -388,6 +388,33 @@ public sealed class DownloadEngineTests : IDisposable
     public void FileNameSanitizerProducesSafeNames(string input, string expected)
     {
         Assert.Equal(expected, FileNameSanitizer.Sanitize(input));
+    }
+
+    /// <summary>
+    /// Starts a download and pauses it once real progress is reported.
+    /// Cancelling after a fixed delay races the probe/record creation on
+    /// slow machines (observed on the Windows CI runner: the token fired
+    /// before any download record existed), so pause on bytes instead.
+    /// </summary>
+    private static async Task PauseDownloadAfterBytesAsync(
+        SegmentedDownloadEngine engine, DownloadRequest request, long thresholdBytes)
+    {
+        using var pause = new CancellationTokenSource();
+        var progress = new InlineProgress(p =>
+        {
+            if (p.DownloadedBytes >= thresholdBytes)
+            {
+                pause.Cancel();
+            }
+        });
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(
+            () => engine.DownloadAsync(request, progress, pause.Token));
+    }
+
+    private sealed class InlineProgress(Action<DownloadProgress> onReport)
+        : IProgress<DownloadProgress>
+    {
+        public void Report(DownloadProgress value) => onReport(value);
     }
 
     [Theory]
